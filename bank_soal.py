@@ -625,7 +625,8 @@ def tampilan_soal(bank_soal):
     benar = 0
     level = input("Masukan level yang kamu mau (mudah / sedang / sulit): ").lower()
     soal_level = [soal for soal in bank_soal if soal["level"] == level]
-    # random.shuffle(soal_level)
+    
+    random.shuffle(soal_level)
 
     for i, soal in enumerate(soal_level, start=1):
         print("="*40)
@@ -637,7 +638,7 @@ def tampilan_soal(bank_soal):
         while True:
             jawaban_user = input("Masukan jawaban (a/b/c/d) atau p untuk menampilkan petunjuk mengerjakan soal : ").strip().lower()
             if jawaban_user == "p":
-                print(f"Clue : {bank_soal[i]["clue"]}")
+                print(f"Clue : {soal['clue']}")  
             elif jawaban_user in huruf_opsi:
                 break
             else:
@@ -647,7 +648,6 @@ def tampilan_soal(bank_soal):
         if soal["pilihan"][idx_jawaban] == soal["jawaban"]:
             benar += 1
             print("✅ Kamu benar\n")
-        
         else:
             print(f"❌ Jawabanmu salah, yang benar adalah: {soal['jawaban']}\n")
 
